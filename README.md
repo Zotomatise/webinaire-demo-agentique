@@ -11,6 +11,7 @@ Dossier créé le 28/11/2026 dans `dev/demoLive/tests/webinaire-demo/`. Il est c
 | `pages/ProductPage.js`, `pages/CartPage.js` | Page Objects | copiés à l'identique depuis `demoLive/pages/` |
 | `.claude/agents/auteur-test.md` | agent auteur | écrit par Claude, méthode ATAP de ton cours |
 | `.claude/agents/relecteur-pr.md` | agent relecteur | écrit par Claude |
+| `.claude/agents/triage-ci.md` | agent de triage CI : diagnostique un run rouge | écrit par Claude, non testé |
 | `.claude/settings.json` | interdit le merge et le push sur `main` aux agents | écrit par Claude |
 | `.github/workflows/demo.yml` | CI : test `@demo` → Allure → artefact (+ Pages en option) | écrit par Claude, NON testé sur GitHub |
 | `us/US-DEMO-001.md` | user story en plan B | rédigée par Claude depuis tes tests existants |
