@@ -32,7 +32,7 @@ test(
 
     await test.step("AC1 : le message « Ce code promo a expiré. » s'affiche à côté du champ code (RM3)", async () => {
       await expect(panier.messageCode).toBeVisible();
-      await expect(panier.messageCode).toHaveText('Ce code promo a expiré.');
+      await expect(panier.messageCode).toHaveText('Ce code promo est expiré.'); // FAUX EXPRÈS : test jetable du triage CI
     });
 
     await test.step('AC2 : aucune réduction, le total reste €69.00 (RM1, RM2)', async () => {
