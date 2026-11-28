@@ -13,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: demo-allure
+  group: demo-allure-${{ github.ref }} # une file par branche : un run de main n'annule plus celui d'une branche, et inversement
   cancel-in-progress: true
 
 jobs:
