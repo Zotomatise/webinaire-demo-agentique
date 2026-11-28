@@ -1,0 +1,68 @@
+# Démo webinaire · se déclenche après TON merge sur main.
+# Ne lance que le test de la démo (tag @demo), sur un seul navigateur, puis produit le rapport Allure.
+name: Démo - test @demo + rapport Allure
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # relance manuelle (utile pour le run de secours)
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: demo-allure
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      # Seulement le test de la démo
+      - name: Lancer le test @demo
+        run: npx playwright test --grep @demo
+
+      # Le rapport doit exister même quand le test est rouge
+      - name: Générer le rapport Allure
+        if: always()
+        run: npx allure generate allure-results --clean -o allure-report
+
+      - name: Publier le rapport (artefact téléchargeable)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: allure-report
+          retention-days: 14
+
+      # Publication en page web : seulement si la variable de dépôt PUBLISH_PAGES vaut true
+      - name: Préparer GitHub Pages
+        if: ${{ always() && vars.PUBLISH_PAGES == 'true' }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: allure-report
+
+  deploy:
+    needs: test
+    if: ${{ always() && vars.PUBLISH_PAGES == 'true' && needs.test.result != 'cancelled' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
