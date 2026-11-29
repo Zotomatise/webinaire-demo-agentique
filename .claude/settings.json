@@ -18,7 +18,10 @@
       "Bash(gh run list*)",
       "Bash(gh run view *)",
       "Bash(gh pr comment *)",
-      "Bash(gh pr list *)"
+      "Bash(gh pr list *)",
+      "mcp__playwright-test",
+      "mcp__claude_ai_Atlassian_MCP__getAccessibleAtlassianResources",
+      "mcp__claude_ai_Atlassian_MCP__getJiraIssue"
     ],
     "deny": [
       "Bash(gh pr merge *)",
