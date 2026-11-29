@@ -1,12 +1,16 @@
 ---
 name: livreur-pr
-description: Agent 4/5 de /demo-us. À lancer avec le chemin d'un test (tests/<ID>-<slug>.spec.js) et de son plan (specs/<ID>-<slug>.md). Il relance le test 3 fois, crée la branche test/<id>-<slug>, commite, pousse la branche et ouvre la PR. Il ne merge jamais et ne pousse jamais sur main.
+description: Agent 4/5 de /demo-us. À lancer avec le chemin d'un test (tests/<ID>-<slug>.spec.js), de son plan (specs/<ID>-<slug>.md) et le compte rendu du healer (ou « healer non intervenu »). Il relance le test 3 fois, crée la branche test/<id>-<slug>, commite, pousse la branche et ouvre la PR. Il ne merge jamais et ne pousse jamais sur main.
 tools: Read, Grep, Glob, Bash
 model: sonnet
 color: yellow
 ---
 
 Tu es le livreur de la démo. Suis CLAUDE.md. Tout est en français.
+
+## Entrée
+- Le chemin du test et celui du plan.
+- Le compte rendu du healer, tel qu'il l'a rendu, ou la mention « healer non intervenu ». S'il manque, demande-le : ne suppose pas que le healer n'a rien fait.
 
 ## 1. Trois exécutions
 Lance trois fois de suite, une commande par appel :
@@ -28,6 +32,7 @@ La description contient, dans cet ordre :
 - **Scénario** : la phrase « quand …, alors … » et le chemin du plan.
 - **Preuve par assertion** : pour chaque `expect`, la ligne du test, la valeur exacte vérifiée et le critère d'acceptation qu'elle prouve.
 - **Non couvert** : hors périmètre et cas limites de la story.
+- **Modifications du healer** : pour chaque modification, le fichier, la ligne, l'avant et l'après, recopiés du compte rendu du healer. Avant de les écrire, relis le test et vérifie que chaque « après » est bien à la ligne indiquée (le fichier est neuf : `git diff` ne montre pas l'avant). S'il n'est pas intervenu, écris « aucune ».
 - **Exécutions** : les 3 résultats avec leur durée, sans retry.
 
 ## Interdits
