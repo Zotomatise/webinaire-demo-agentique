@@ -1,6 +1,9 @@
 # Démo webinaire — de la user story au rapport Allure
 
 Chaîne : **US (Jira) → agent auteur → PR → agent relecteur → toi (tampon final) → merge → CI → rapport Allure.**
+
+Version multi-agents (non testée) : `/demo-us <ID Jira>` enchaîne **planner → (ta validation du plan) → generator → healer si rouge → livreur-pr → relecteur-pr**. L'agent unique `auteur-test` reste le plan B.
+
 Dossier créé le 28/11/2026 dans `dev/demoLive/tests/webinaire-demo/`. Il est conçu pour devenir la RACINE d'un dépôt GitHub dédié (pas ton dépôt d'élèves).
 
 ## Ce qui est dans le dossier, et d'où ça vient
@@ -12,6 +15,11 @@ Dossier créé le 28/11/2026 dans `dev/demoLive/tests/webinaire-demo/`. Il est c
 | `.claude/agents/auteur-test.md` | agent auteur | écrit par Claude, méthode ATAP de ton cours |
 | `.claude/agents/relecteur-pr.md` | agent relecteur | écrit par Claude |
 | `.claude/agents/triage-ci.md` | agent de triage CI : diagnostique un run rouge | écrit par Claude, non testé |
+| `.claude/agents/playwright-test-planner.md`, `playwright-test-generator.md`, `playwright-test-healer.md` | agents 1, 2 et 3 de `/demo-us` : plan de la story, test, réparation des locators | générés par `npx playwright init-agents --loop=claude` (Playwright 1.65.1), adaptés par Claude, non testés |
+| `.claude/agents/livreur-pr.md` | agent 4 de `/demo-us` : 3 exécutions, branche, PR | écrit par Claude, non testé |
+| `.claude/commands/demo-us.md` | commande `/demo-us <ID Jira>` : enchaîne les 5 agents, pause pour valider le plan | écrit par Claude, non testé |
+| `tests/seed.spec.js`, `specs/` | point de départ des agents Playwright (navigateur neuf, `/fr`) et dossier des plans | générés par `init-agents`, seed réécrit en CommonJS |
+| `.mcp.json` | serveurs MCP : `playwright` (navigateur, Chromium) et `playwright-test` (agents Playwright) | écrit par Claude, fusionné avec `init-agents` |
 | `.claude/settings.json` | interdit le merge et le push sur `main` aux agents | écrit par Claude |
 | `.github/workflows/demo.yml` | CI : test `@demo` → Allure → artefact (+ Pages en option) | écrit par Claude, NON testé sur GitHub |
 | `us/US-DEMO-001.md` | user story en plan B | rédigée par Claude depuis tes tests existants |
@@ -23,7 +31,7 @@ Dossier créé le 28/11/2026 dans `dev/demoLive/tests/webinaire-demo/`. Il est c
 1. Créer un dépôt GitHub vide, y mettre le CONTENU de ce dossier (pas le dossier lui-même), pousser `main`.
 2. Dans le dossier : `npm ci` puis `npx playwright install chromium`.
 3. `gh auth login` (les agents utilisent `gh`).
-4. Lancer Claude Code DEPUIS ce dossier. Accepte le serveur MCP Playwright (`.mcp.json`).
+4. Lancer Claude Code DEPUIS ce dossier. Accepte les deux serveurs MCP de `.mcp.json` (`playwright` et `playwright-test`).
 5. Connecter Jira à Claude Code : `/mcp`, ou la commande donnée par Atlassian. Leur adresse a changé plusieurs fois (v1, v2) : prends celle de leur page « Get started » le jour J.
 6. Optionnel, rapport en page web : activer GitHub Pages (source « GitHub Actions») et créer la variable de dépôt `PUBLISH_PAGES` = `true`. Selon ton offre GitHub, Pages sur dépôt privé peut être indisponible : l'artefact `allure-report` suffit alors.
 7. Copier `secours/bon-test.spec.js` dans `tests/`, lancer `npm run test:demo`, vérifier que c'est VERT chez toi. Puis le retirer de `tests/`.
