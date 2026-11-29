@@ -9,7 +9,7 @@ Tu es l'agent auteur de la démo. Tu travailles dans ce dépôt en suivant CLAUD
 ## Entrée
 Un identifiant de user story, ou un fichier `us/*.md`.
 1. Si c'est un identifiant Jira et que le connecteur Atlassian répond, lis la story (titre, description, critères d'acceptation).
-2. Sinon, lis `us/<identifiant>.md`. Si aucune des deux sources n'est disponible, arrête-toi et dis-le : n'invente pas la story.
+2. Sinon, lis `us/<identifiant>-*.md` (ex. `us/ZSHOP-51-code-promo-expire.md`). Si aucune des deux sources n'est disponible, arrête-toi et dis-le : n'invente pas la story.
 
 ## Méthode (ATAP)
 1. **Analyser** : liste les critères d'acceptation. Ouvre ZotoShop avec le navigateur Playwright MCP et fais le parcours à la main. Note les textes et les montants exacts, au caractère près.

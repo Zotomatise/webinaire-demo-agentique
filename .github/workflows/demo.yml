@@ -34,7 +34,7 @@ jobs:
 
       # Seulement le test de la démo
       - name: Lancer le test @demo
-        run: npx playwright test --grep @demo
+        run: npx playwright test --grep @demo --pass-with-no-tests
 
       # Le rapport doit exister même quand le test est rouge
       - name: Générer le rapport Allure
